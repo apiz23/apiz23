@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # Hafizuddin
@@ -194,6 +193,11 @@ and healthcare facilities through digital services.
 <br/><br/>
 
 <img width="90%" src="https://github-readme-activity-graph.vercel.app/graph?username=apiz23&theme=tokyo-night&hide_border=true" />
+
+<br/><br/>
+
+
+[![DevTrack rank](https://devtrack.live/api/badge/rank?user=apiz23)](https://devtrack.live/u/apiz23?utm_source=github&utm_medium=readme&utm_campaign=rank-badge) [![DevTrack Streak](https://devtrack.live/api/badge/streak-shield?user=apiz23)](https://devtrack.live/u/apiz23?utm_source=github&utm_medium=readme&utm_campaign=streak-badge) [![DevTrack Commits](https://devtrack.live/api/badge/commits?user=apiz23)](https://devtrack.live/u/apiz23?utm_source=github&utm_medium=readme&utm_campaign=commits-badge)
 
 </div>
 
