@@ -220,6 +220,17 @@ Technologies and tools I work with or actively explore.
 
 </div>
 
+### Portfolio badges
+
+<div align="center">
+
+[![Projects shipped](https://hafizuddin-portfolio.vercel.app/api/badge?kind=projects)](https://hafizuddin-portfolio.vercel.app)
+[![Currently](https://hafizuddin-portfolio.vercel.app/api/badge?kind=currently)](https://hafizuddin-portfolio.vercel.app)
+[![Status](https://hafizuddin-portfolio.vercel.app/api/badge?kind=status)](https://hafizuddin-portfolio.vercel.app)
+[![Latest ship](https://hafizuddin-portfolio.vercel.app/api/badge?kind=latest)](https://hafizuddin-portfolio.vercel.app)
+
+</div>
+
 ---
 
 ## 🤝 Let's Connect
