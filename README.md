@@ -226,8 +226,8 @@ Technologies and tools I work with or actively explore.
 
 [![Projects shipped](https://hafizuddin-portfolio.vercel.app/api/badge?kind=projects)](https://hafizuddin-portfolio.vercel.app)
 [![Currently](https://hafizuddin-portfolio.vercel.app/api/badge?kind=currently)](https://hafizuddin-portfolio.vercel.app)
-[![Status](https://hafizuddin-portfolio.vercel.app/api/badge?kind=status)](https://hafizuddin-portfolio.vercel.app)
-[![Latest ship](https://hafizuddin-portfolio.vercel.app/api/badge?kind=latest)](https://hafizuddin-portfolio.vercel.app)
+[![AI skills built](https://hafizuddin-portfolio.vercel.app/api/badge?kind=skills)](https://hafizuddin-portfolio.vercel.app)
+[![Status](https://hafizuddin-portfolio.vercel.app/api/badge?kind=status&v=2)](https://hafizuddin-portfolio.vercel.app)
 
 </div>
 
