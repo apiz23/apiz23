@@ -104,6 +104,8 @@ Healthcare platform with appointment booking, medication management, and an AI c
 
 <div align="center">
 
+[![DevTrack Hall of Fame](https://devtrack.live/api/badge/hall-of-fame?user=apiz23&style=classic)](https://devtrack.live/u/apiz23?utm_source=github&utm_medium=readme&utm_campaign=hall-of-fame)
+
 [![DevTrack Rank](https://devtrack.live/api/badge/rank?user=apiz23)](https://devtrack.live/u/apiz23)
 [![DevTrack Streak](https://devtrack.live/api/badge/streak-shield?user=apiz23)](https://devtrack.live/u/apiz23)
 [![DevTrack Commits](https://devtrack.live/api/badge/commits?user=apiz23)](https://devtrack.live/u/apiz23)
