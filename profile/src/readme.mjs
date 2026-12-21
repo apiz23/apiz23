@@ -26,6 +26,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const PROFILE_DIR = path.join(ROOT_DIR, 'profile');
 const TEMPLATE_PATH = path.join(PROFILE_DIR, 'templates', 'README.md');
+const ASSETS_DIR = path.join(PROFILE_DIR, 'assets');
 const CARDS_DIR = path.join(PROFILE_DIR, 'dist', 'cards');
 const README_PATH = path.join(ROOT_DIR, 'README.md');
 const ASSET_BASE = 'profile/dist/cards';
@@ -36,7 +37,7 @@ const FONT_SANS = "system-ui, -apple-system, 'Segoe UI', sans-serif";
 const FONT_MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 const PROFILE = {
-  handle: 'Hafiz',
+  handle: 'Hafizu',
   fullName: 'Muhammad Hafizuddin',
   eyebrow: 'SOFTWARE ENGINEERING STUDENT · UTHM',
   tagline: 'Software Engineering student & full-stack builder.',
@@ -61,7 +62,7 @@ const PROFILE = {
       id: 'website',
       label: 'Portfolio',
       sub: 'hafizuddin-portfolio',
-      href: 'https://hafizuddin-portfolio.vercel.app/',
+      href: 'https://hafizuddin-portfolio.vercel.app/simple/',
       icon: 'globe',
     },
     {
@@ -105,6 +106,7 @@ const PROFILE = {
       id: 'lingua-rakyat',
       repo: 'lingua-rakyat',
       index: '01',
+      mark: 'LR',
       name: 'Lingua Rakyat',
       lines: ['Multilingual RAG assistant for', 'Malaysian government PDFs.'],
       tags: ['FastAPI', 'Next.js', 'Pinecone', 'Groq'],
@@ -114,6 +116,7 @@ const PROFILE = {
       id: 'curasync',
       repo: 'cura-sync',
       index: '02',
+      mark: 'CS',
       name: 'CuraSync',
       lines: ['Full-stack web & mobile', 'healthcare platform.'],
       tags: ['Next.js', 'Expo', 'Supabase', 'Clerk'],
@@ -123,6 +126,7 @@ const PROFILE = {
       id: 'nodus',
       repo: 'nodus',
       index: '03',
+      mark: 'ND',
       name: 'nodus',
       lines: ['Local-first Markdown workspace', 'with Kanban & daily logs.'],
       tags: ['TypeScript', 'React', 'Node.js'],
@@ -132,6 +136,7 @@ const PROFILE = {
       id: 'hextrail',
       repo: 'hextrail',
       index: '04',
+      mark: 'HX',
       name: 'Hextrail',
       lines: ['Local-first AI agent, token &', 'skills monitor.'],
       tags: ['TypeScript', 'SQLite', 'OTLP', 'CLI'],
@@ -153,9 +158,9 @@ const PROFILE = {
   ],
   experience: {
     kicker: 'EXPERIENCE',
-    title: 'Software Support Intern',
+    title: 'QA Intern',
     org: 'OC Global Technology',
-    desc: 'Full-stack builder alongside — APIs, AI, and dev tooling.',
+    desc: 'QA-focused builder — testing, APIs, and dev tooling.',
   },
   education: {
     kicker: 'EDUCATION',
@@ -187,33 +192,89 @@ const LOGO_COLORS = {
 const PALETTES = {
   light: {
     theme: 'light',
-    bg: '#ffffff',
-    panel: '#f6f8fa',
-    panelStrong: '#eaeef2',
-    border: '#d0d7de',
-    borderStrong: '#8c959f',
-    text: '#1f2328',
-    muted: '#59636e',
-    faint: '#8c959f',
-    accent: '#1a7f37',
-    accentSoft: '#dafbe1',
-    chartBar: '#7d8590',
-    langShades: ['#1a7f37', '#57606a', '#68717a', '#737c85', '#87909a'],
+    bg: '#fbfaf3',
+    panel: '#f2f1e6',
+    panelStrong: '#e8e7d8',
+    border: '#d7d6c7',
+    borderStrong: '#7b806b',
+    text: '#111711',
+    muted: '#4d5949',
+    faint: '#7f8877',
+    accent: '#187a3f',
+    accentBright: '#c9f24d',
+    accentSoft: '#e8f7c4',
+    accentText: '#116436',
+    onAccent: '#101a0f',
+    warm: '#ff8a65',
+    amber: '#ffd166',
+    mint: '#8fe3b0',
+    tintBg: '#f3f9df',
+    tintBorder: '#c6d79b',
+    chartBar: '#7b806b',
+    langShades: ['#1a7f3f', '#2b8a7e', '#b36b00', '#c24b34', '#66756a'],
+    heroBg: '#c9f24d',
+    heroInk: '#101a0f',
+    heroMuted: '#2f4a20',
+    heroStroke: '#101a0f',
+    heroTile: '#101a0f',
+    heroTileInk: '#c9f24d',
+    heroSat: '#dcf87c',
+    footerBg: '#101a0f',
+    footerInk: '#f4f8ea',
+    footerMuted: '#b6c5a9',
+    footerStroke: '#101a0f',
+    footerDot: '#c9f24d',
+    statusBg: '#f4fadf',
+    statusBorder: '#c6d79b',
+    projectTones: [
+      { bg: '#c9f24d', fg: '#101a0f', surface: '#f6fbe4' },
+      { bg: '#ff8a65', fg: '#2b130b', surface: '#fff1ea' },
+      { bg: '#ffd166', fg: '#2b1e05', surface: '#fff8e3' },
+      { bg: '#8fe3b0', fg: '#0d2115', surface: '#edf9f2' },
+    ],
   },
   dark: {
     theme: 'dark',
-    bg: '#0d1117',
-    panel: '#161b22',
-    panelStrong: '#21262d',
-    border: '#30363d',
-    borderStrong: '#6e7681',
-    text: '#e6edf3',
-    muted: '#8b949e',
-    faint: '#6e7681',
-    accent: '#3fb950',
-    accentSoft: '#12261e',
-    chartBar: '#6e7781',
-    langShades: ['#3fb950', '#8b949e', '#74808c', '#68717a', '#5c6773'],
+    bg: '#0b110d',
+    panel: '#131c15',
+    panelStrong: '#1d2a20',
+    border: '#2c3a2f',
+    borderStrong: '#6f8774',
+    text: '#eff5e9',
+    muted: '#9fb3a4',
+    faint: '#7a907f',
+    accent: '#c9f24d',
+    accentBright: '#c9f24d',
+    accentSoft: '#223514',
+    accentText: '#c9f24d',
+    onAccent: '#0d160f',
+    warm: '#ff8a65',
+    amber: '#ffd166',
+    mint: '#8fe3b0',
+    tintBg: '#111b12',
+    tintBorder: '#2f4a2c',
+    chartBar: '#6f8774',
+    langShades: ['#c9f24d', '#54d3b4', '#ffb454', '#ff8a65', '#8fa596'],
+    heroBg: '#173d27',
+    heroInk: '#f4ffe6',
+    heroMuted: '#b8d5a8',
+    heroStroke: '#557f5f',
+    heroTile: '#c9f24d',
+    heroTileInk: '#0d160f',
+    heroSat: '#1f4a2f',
+    footerBg: '#c9f24d',
+    footerInk: '#0d160f',
+    footerMuted: '#2f4a20',
+    footerStroke: '#c9f24d',
+    footerDot: '#0d160f',
+    statusBg: '#102016',
+    statusBorder: '#2f4a2c',
+    projectTones: [
+      { bg: '#c9f24d', fg: '#101a0f', surface: '#101a0e' },
+      { bg: '#ff8a65', fg: '#2b130b', surface: '#1c120f' },
+      { bg: '#ffd166', fg: '#2b1e05', surface: '#1b170c' },
+      { bg: '#8fe3b0', fg: '#0d2115', surface: '#0d1912' },
+    ],
   },
 };
 
@@ -367,8 +428,8 @@ function svgDocument(width, height, title, body) {
   ].join('\n');
 }
 
-function cardShell(width, height, palette, radius = 18, stroke = palette.border) {
-  return `<rect x="6" y="6" width="${width - 12}" height="${height - 12}" rx="${radius}" fill="${palette.bg}" stroke="${stroke}" stroke-width="1"/>`;
+function cardShell(width, height, palette, radius = 18, stroke = palette.border, fill = palette.bg) {
+  return `<rect x="6" y="6" width="${width - 12}" height="${height - 12}" rx="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
 }
 
 function measureText(value, size) {
@@ -519,12 +580,12 @@ function renderBadges(badges, { startX, startY, palette, height = 52, gapY = 12 
   for (const row of badges.rows) {
     let x = startX;
     for (const item of row.items) {
-      out += `<rect x="${x}" y="${y}" width="${item.width}" height="${height}" rx="14" fill="${palette.panel}" stroke="${palette.border}" stroke-width="1"/>`;
-      out += `<rect x="${x + 10}" y="${y + 8}" width="36" height="36" rx="10" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>`;
+      out += `<rect x="${x}" y="${y}" width="${item.width}" height="${height}" rx="15" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>`;
+      out += `<rect x="${x + 10}" y="${y + 8}" width="36" height="36" rx="11" fill="${palette.panel}" stroke="${palette.border}" stroke-width="1"/>`;
       out += renderLogo(item.logo, x + 17, y + 15, palette, 22);
       out += text(x + 58, y + 26 + badges.fontSize * 0.35, item.name, {
         size: badges.fontSize,
-        weight: 500,
+        weight: 600,
         fill: palette.text,
       });
       x += item.width + badges.gapX;
@@ -876,27 +937,37 @@ async function collectData() {
 /* Card renderers                                                            */
 /* -------------------------------------------------------------------------- */
 
-function renderHero(p) {
+function renderHero(p, avatar = null) {
   const w = 1200;
   const h = 260;
   const title = `${PROFILE.handle} — ${PROFILE.fullName}`;
 
+  const portrait = avatar
+    ? [
+        `<defs><clipPath id="hero-avatar"><rect x="978" y="54" width="148" height="148" rx="34"/></clipPath></defs>`,
+        `<rect x="976" y="52" width="152" height="152" rx="36" fill="${p.heroSat}" stroke="${p.heroTile}" stroke-width="2"/>`,
+        `<image href="${esc(avatar)}" x="978" y="54" width="148" height="148" preserveAspectRatio="xMidYMid slice" clip-path="url(#hero-avatar)"/>`,
+      ].join('')
+    : [
+        `<rect x="976" y="52" width="152" height="152" rx="36" fill="${p.heroTile}"/>`,
+        text(1052, 157, 'H', { size: 80, weight: 700, fill: p.heroTileInk, anchor: 'middle', spacing: -2.5 }),
+      ].join('');
+
   const motif = [
-    `<rect x="930" y="70" width="44" height="44" rx="12" fill="${p.panel}" stroke="${p.border}" stroke-width="1"/>`,
-    `<circle cx="1128" cy="84" r="22" fill="${p.panel}" stroke="${p.border}" stroke-width="1"/>`,
-    `<circle cx="1136" cy="168" r="6" fill="${p.accent}"/>`,
-    `<rect x="930" y="142" width="40" height="58" rx="12" fill="${p.panel}" stroke="${p.border}" stroke-width="1"/>`,
-    `<rect x="984" y="62" width="132" height="132" rx="30" fill="${p.accentSoft}" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="1"/>`,
-    text(1050, 152, 'H', { size: 68, weight: 700, fill: p.accent, anchor: 'middle', spacing: -2 }),
+    `<rect x="920" y="64" width="42" height="42" rx="12" fill="${p.heroSat}" stroke="${p.heroStroke}" stroke-opacity="0.35" stroke-width="1"/>`,
+    `<circle cx="1130" cy="84" r="22" fill="${p.heroSat}" stroke="${p.heroStroke}" stroke-opacity="0.35" stroke-width="1"/>`,
+    `<circle cx="1138" cy="176" r="7" fill="${p.heroInk}"/>`,
+    `<rect x="920" y="144" width="42" height="60" rx="12" fill="${p.heroSat}" stroke="${p.heroStroke}" stroke-opacity="0.35" stroke-width="1"/>`,
+    portrait,
   ].join('');
 
   const body = [
-    cardShell(w, h, p, 20),
-    `<rect x="44" y="50" width="7" height="7" rx="2" fill="${p.accent}"/>`,
-    text(60, 58, PROFILE.eyebrow, { size: 14.5, weight: 500, fill: p.muted, mono: true, spacing: 1.5 }),
-    text(44, 138, PROFILE.handle, { size: 84, weight: 700, fill: p.text, spacing: -1.5 }),
-    text(46, 174, PROFILE.fullName, { size: 20, weight: 500, fill: p.muted, spacing: 0.2 }),
-    text(46, 216, PROFILE.tagline, { size: 23.5, weight: 400, fill: p.text }),
+    cardShell(w, h, p, 22, p.heroStroke, p.heroBg),
+    `<rect x="44" y="49" width="8" height="8" rx="2" fill="${p.heroInk}"/>`,
+    text(61, 58, PROFILE.eyebrow, { size: 14.5, weight: 600, fill: p.heroMuted, mono: true, spacing: 1.5 }),
+    text(44, 142, PROFILE.handle, { size: 92, weight: 800, fill: p.heroInk, spacing: -2.2 }),
+    text(46, 179, PROFILE.fullName, { size: 21, weight: 600, fill: p.heroMuted, spacing: 0.2 }),
+    text(46, 222, PROFILE.tagline, { size: 24.5, weight: 500, fill: p.heroInk }),
     motif,
   ].join('');
 
@@ -916,18 +987,19 @@ function renderStats(p, data, updatedPretty) {
 
   const parts = [
     cardShell(w, h, p),
-    text(36, 54, 'GitHub Stats', { size: 26, weight: 600, fill: p.text }),
+    `<rect x="36" y="33" width="8" height="8" rx="2" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
+    text(53, 54, 'GitHub Stats', { size: 27, weight: 700, fill: p.text, spacing: -0.4 }),
     text(564, 54, `@${USERNAME}`, { size: 14.5, fill: p.muted, mono: true, anchor: 'end' }),
   ];
 
   metrics.forEach((metric, index) => {
     const x = 36 + index * 132;
-    parts.push(text(x, 136, metric.value, { size: 42, weight: 700, fill: p.text, spacing: -0.8 }));
-    parts.push(text(x, 162, metric.label, { size: 14.3, weight: 500, fill: p.muted, mono: true, spacing: 0.55 }));
+    parts.push(text(x, 137, metric.value, { size: 44, weight: 800, fill: p.accentText, spacing: -1 }));
+    parts.push(text(x, 163, metric.label, { size: 14.3, weight: 500, fill: p.muted, mono: true, spacing: 0.55 }));
   });
 
   parts.push(
-    `<line x1="36" y1="188" x2="564" y2="188" stroke="${p.border}" stroke-width="1"/>`,
+    `<line x1="36" y1="190" x2="564" y2="190" stroke="${p.border}" stroke-width="1"/>`,
     text(36, 218, 'SYNCED FROM GITHUB', { size: 15, fill: p.muted, mono: true, spacing: 0.7 }),
     text(564, 218, updatedPretty, { size: 15, fill: p.muted, mono: true, anchor: 'end', spacing: 0.3 }),
   );
@@ -945,25 +1017,25 @@ function renderStatus(p, data, updatedPretty) {
   const h = 250;
 
   const body = [
-    cardShell(w, h, p),
+    cardShell(w, h, p, 18, p.statusBorder, p.statusBg),
     text(36, 54, 'CURRENTLY', { size: 14.5, weight: 500, fill: p.muted, mono: true, spacing: 1.4 }),
-    `<rect x="460" y="29" width="104" height="30" rx="15" fill="${p.accentSoft}" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="1"/>`,
-    `<circle cx="477" cy="44" r="3.5" fill="${p.accent}"/>`,
-    text(488, 49, 'ACTIVE', { size: 14, weight: 600, fill: p.text, mono: true, spacing: 0.7 }),
-    text(36, 122, PROFILE.statusTitle, { size: 41, weight: 700, fill: p.text, spacing: -1 }),
-    text(36, 154, PROFILE.statusSubtitle, { size: 19, fill: p.muted }),
-    `<rect x="36" y="175" width="7" height="7" rx="2" fill="${p.accent}"/>`,
-    text(51, 184, `${formatNumber(data.activeDays)} ACTIVE DAYS · ${data.longestStreak}-DAY BEST STREAK`, {
+    `<rect x="460" y="29" width="104" height="31" rx="15.5" fill="${p.accentBright}" stroke="${p.accentBright}"/>`,
+    `<circle cx="477" cy="44.5" r="3.5" fill="${p.onAccent}"/>`,
+    text(488, 49.5, 'ACTIVE', { size: 14, weight: 700, fill: p.onAccent, mono: true, spacing: 0.7 }),
+    text(36, 123, PROFILE.statusTitle, { size: 43, weight: 800, fill: p.text, spacing: -1.3 }),
+    text(36, 155, PROFILE.statusSubtitle, { size: 19.5, weight: 450, fill: p.muted }),
+    `<rect x="36" y="175" width="8" height="8" rx="2" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
+    text(52, 184, `${formatNumber(data.activeDays)} ACTIVE DAYS · ${data.longestStreak}-DAY BEST STREAK`, {
       size: 14.3,
       weight: 500,
       fill: p.muted,
       mono: true,
       spacing: 0.55,
     }),
-    `<circle cx="508" cy="111" r="30" fill="none" stroke="${p.border}" stroke-width="1"/>`,
-    `<circle cx="508" cy="111" r="18" fill="${p.accentSoft}" stroke="${p.accent}" stroke-opacity="0.35" stroke-width="1"/>`,
-    `<circle cx="508" cy="111" r="5.5" fill="${p.accent}"/>`,
-    `<circle cx="529" cy="90" r="3" fill="${p.accent}"/>`,
+    `<circle cx="508" cy="111" r="30" fill="none" stroke="${p.borderStrong}" stroke-width="1.2"/>`,
+    `<circle cx="508" cy="111" r="18" fill="${p.accentBright}" stroke="${p.onAccent}" stroke-width="1"/>`,
+    `<circle cx="508" cy="111" r="5.5" fill="${p.onAccent}"/>`,
+    `<circle cx="529" cy="90" r="3.5" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
     `<line x1="36" y1="198" x2="564" y2="198" stroke="${p.border}" stroke-width="1"/>`,
     text(36, 225, 'LAST UPDATED', { size: 15, weight: 500, fill: p.muted, mono: true, spacing: 0.8 }),
     text(564, 225, updatedPretty, { size: 15, fill: p.muted, mono: true, anchor: 'end', spacing: 0.3 }),
@@ -1021,10 +1093,10 @@ function renderLanguages(p, data) {
   let legendX = barX;
   let legend = '';
   for (const item of legendItems) {
-    legend += `<rect x="${legendX}" y="128" width="10" height="10" rx="2" fill="${item.color}" stroke="${p.border}" stroke-width="0.8"/>`;
-    legend += text(legendX + 18, 139, item.name, { size: 16, weight: 500, fill: p.text });
+    legend += `<rect x="${legendX}" y="128" width="11" height="11" rx="2.5" fill="${item.color}" stroke="${p.border}" stroke-width="0.8"/>`;
+    legend += text(legendX + 19, 139, item.name, { size: 16, weight: 600, fill: p.text });
     legend += text(
-      legendX + 18 + measureText(item.name, 16) + 8,
+      legendX + 19 + measureText(item.name, 16) + 8,
       139,
       item.pct,
       { size: 15, fill: p.muted, mono: true },
@@ -1038,17 +1110,17 @@ function renderLanguages(p, data) {
 
   const body = [
     cardShell(w, h, p),
-    text(36, 52, 'Top Languages', { size: 27, weight: 600, fill: p.text }),
+    text(36, 52, 'Top Languages', { size: 28, weight: 700, fill: p.text, spacing: -0.4 }),
     text(1164, 52, 'BY CODE SIZE · OWNED REPOS', {
       size: 14,
-      weight: 500,
+      weight: 600,
       fill: p.muted,
       mono: true,
       anchor: 'end',
       spacing: 1.0,
     }),
     `<defs><clipPath id="langbar"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="${barH / 2}"/></clipPath></defs>`,
-    `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="${barH / 2}" fill="${p.panel}"/>`,
+    `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="${barH / 2}" fill="${p.panelStrong}"/>`,
     `<g clip-path="url(#langbar)">${barSegments}</g>`,
     legend,
   ].join('');
@@ -1078,11 +1150,11 @@ function renderHistory(p, data) {
       const y = baseY - barH;
       const center = x + barW / 2;
       return [
-        `<rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${barH}" rx="6" fill="${isLatest ? p.accent : p.chartBar}"/>`,
+        `<rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${barH}" rx="7" fill="${isLatest ? p.accent : p.chartBar}"/>`,
         text(center, y - 10, formatNumber(entry.total), {
           size: 15.5,
-          weight: 600,
-          fill: p.text,
+          weight: 700,
+          fill: isLatest ? p.accentText : p.text,
           anchor: 'middle',
         }),
         text(center, 210, String(entry.year), {
@@ -1096,15 +1168,14 @@ function renderHistory(p, data) {
     })
     .join('');
 
-  const firstYear = history.length ? history[0].year : '';
   const summary = history.map((entry) => `${entry.year}: ${formatNumber(entry.total)}`).join(', ');
 
   const body = [
     cardShell(w, h, p),
-    text(36, 52, 'Contributions per year', { size: 26, weight: 600, fill: p.text }),
+    text(36, 52, 'Contributions per year', { size: 26, weight: 700, fill: p.text, spacing: -0.3 }),
     text(564, 52, `${formatNumber(totalAll)} ALL TIME`, {
       size: 15,
-      weight: 500,
+      weight: 600,
       fill: p.muted,
       mono: true,
       anchor: 'end',
@@ -1133,19 +1204,19 @@ function renderOss(p, data) {
 
   const body = [
     cardShell(w, h, p),
-    text(36, 54, 'Open Source', { size: 26, weight: 600, fill: p.text }),
+    text(36, 54, 'Open Source', { size: 27, weight: 700, fill: p.text, spacing: -0.3 }),
     text(36, 128, `${formatNumber(pr.merged)} / ${formatNumber(pr.total)}`, {
-      size: 42,
-      weight: 700,
+      size: 44,
+      weight: 800,
       fill: p.text,
-      spacing: -0.8,
+      spacing: -1.1,
     }),
-    text(36, 154, 'public PRs merged', { size: 18, fill: p.muted }),
+    text(36, 154, 'public PRs merged', { size: 18, weight: 450, fill: p.muted }),
     text(344, 128, externalValue, {
-      size: 30,
-      weight: 700,
-      fill: p.accent,
-      spacing: -0.5,
+      size: 32,
+      weight: 800,
+      fill: p.accentText,
+      spacing: -0.7,
     }),
     text(344, 154, 'external PRs merged', { size: 15.5, fill: p.muted }),
     `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="${barH / 2}" fill="${p.panelStrong}" stroke="${p.border}" stroke-width="1"/>`,
@@ -1183,10 +1254,10 @@ function renderCareer(p, item) {
 
   const body = [
     cardShell(w, h, p),
-    `<rect x="36" y="42" width="6" height="6" rx="2" fill="${p.accent}"/>`,
-    text(50, 49, item.kicker, { size: 14, weight: 600, fill: p.muted, mono: true, spacing: 1.3 }),
+    `<rect x="36" y="42" width="8" height="8" rx="2" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
+    text(52, 49, item.kicker, { size: 14, weight: 600, fill: p.muted, mono: true, spacing: 1.3 }),
     text(36, 96, item.title, { size: 32, weight: 700, fill: p.text, spacing: -0.6 }),
-    text(36, 126, item.org, { size: 19, weight: 500, fill: p.text }),
+    text(36, 126, item.org, { size: 19, weight: 600, fill: p.accentText }),
     text(36, 158, item.desc, { size: 17, fill: p.muted }),
   ].join('');
 
@@ -1210,15 +1281,19 @@ function renderProject(p, project) {
   const pillsBottom = h - 6 - 26;
   const pillsStartY = pillsBottom - pillsTotalHeight;
 
+  const tone = p.projectTones[(Number(project.index) - 1 + p.projectTones.length) % p.projectTones.length] || p.projectTones[0];
+  const mark = project.mark || project.name.split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase();
   const body = [
-    cardShell(w, h, p, 18, p.borderStrong),
-    text(34, 46, `${project.index} / PROJECT`, { size: 14, weight: 500, fill: p.muted, mono: true, spacing: 1.2 }),
-    `<path d="M552 44L566 30M556 30h10v10" stroke="${p.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-    text(34, 98, project.name, { size: 36, weight: 700, fill: p.text, spacing: -0.8 }),
+    cardShell(w, h, p, 20, p.borderStrong, tone.surface),
+    text(34, 46, `${project.index} / PROJECT`, { size: 14, weight: 600, fill: p.muted, mono: true, spacing: 1.2 }),
+    `<rect x="464" y="26" width="68" height="68" rx="18" fill="${tone.bg}"/>`,
+    text(498, 67, mark, { size: 19, weight: 800, fill: tone.fg, anchor: 'middle', mono: true, spacing: 0.4 }),
+    `<path d="M552 45L566 31M556 31h10v10" stroke="${p.accent}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    text(34, 102, project.name, { size: 37, weight: 800, fill: p.text, spacing: -0.9 }),
     ...project.lines.map((line, index) =>
-      text(34, 132 + index * 21, line, { size: 19, fill: p.muted }),
+      text(34, 136 + index * 21, line, { size: 19, fill: p.muted }),
     ),
-    renderPills(pills, { startX: 34, startY: pillsStartY, palette: p, gapY: rowGap, weight: 500 }),
+    renderPills(pills, { startX: 34, startY: pillsStartY + 4, palette: p, gapY: rowGap, weight: 500 }),
   ].join('');
 
   return svgDocument(w, h, `${project.name} — ${project.lines.join(' ')}`, body);
@@ -1234,9 +1309,9 @@ function renderRepoCard(p, repo) {
   const descLines = wrapText(blurb, 16, 344, 2);
 
   const body = [
-    cardShell(w, h, p, 16, p.borderStrong),
-    text(28, 46, name, { size: 24.5, weight: 600, fill: p.text, spacing: -0.5 }),
-    `<path d="M352 44L366 30M356 30h10v10" stroke="${p.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    cardShell(w, h, p, 18, p.borderStrong),
+    text(28, 46, name, { size: 24.5, weight: 700, fill: p.text, spacing: -0.5 }),
+    `<path d="M352 45L366 31M356 31h10v10" stroke="${p.accent}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
     `<circle cx="32" cy="70" r="3.5" fill="${p.muted}"/>`,
     text(42, 75, meta, { size: 14.2, fill: p.muted, mono: true }),
     ...descLines.map((line, index) =>
@@ -1258,7 +1333,7 @@ function renderTechStack(p) {
   });
 
   const body = [
-    cardShell(w, h, p),
+    cardShell(w, h, p, 20, p.tintBorder, p.tintBg),
     renderBadges(badges, { startX: 36, startY: 28, palette: p, height: 52, gapY: 12 }),
   ].join('');
 
@@ -1295,12 +1370,12 @@ function renderSocial(p, social) {
   const h = 124;
 
   const body = [
-    cardShell(w, h, p, 16, p.borderStrong),
-    `<rect x="22" y="40" width="44" height="44" rx="12" fill="${p.panel}" stroke="${p.border}" stroke-width="1"/>`,
+    cardShell(w, h, p, 18, p.borderStrong),
+    `<rect x="22" y="40" width="44" height="44" rx="13" fill="${p.accentSoft}" stroke="${p.accent}" stroke-opacity="0.35" stroke-width="1"/>`,
     renderIcon(social.icon, p),
-    text(78, 58, social.label, { size: 21, weight: 600, fill: p.text, spacing: -0.4 }),
+    text(78, 58, social.label, { size: 21, weight: 700, fill: p.text, spacing: -0.4 }),
     text(78, 80, social.sub, { size: 15.5, fill: p.muted, mono: true }),
-    `<path d="M264 40L277 27M266 27h11v11" stroke="${p.accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+    `<path d="M264 40L277 27M266 27h11v11" stroke="${p.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
   ].join('');
 
   return svgDocument(w, h, `${social.label} — ${social.sub}`, body);
@@ -1308,16 +1383,16 @@ function renderSocial(p, social) {
 
 function renderFooter(p) {
   const w = 1200;
-  const h = 170;
+  const h = 180;
 
   const body = [
-    cardShell(w, h, p, 20),
-    `<rect x="44" y="48" width="7" height="7" rx="2" fill="${p.accent}"/>`,
-    text(60, 56, PROFILE.footer.eyebrow, { size: 14.5, weight: 500, fill: p.muted, mono: true, spacing: 1.4 }),
-    text(44, 104, PROFILE.footer.title, { size: 46, weight: 700, fill: p.text, spacing: -1.2 }),
-    text(44, 138, PROFILE.footer.subtitle, { size: 19, fill: p.muted }),
-    `<circle cx="1112" cy="85" r="34" fill="${p.accentSoft}" stroke="${p.accent}" stroke-opacity="0.4" stroke-width="1"/>`,
-    `<circle cx="1112" cy="85" r="9" fill="${p.accent}"/>`,
+    cardShell(w, h, p, 22, p.footerStroke, p.footerBg),
+    `<rect x="44" y="46" width="8" height="8" rx="2" fill="${p.footerDot}"/>`,
+    text(61, 55, PROFILE.footer.eyebrow, { size: 14.5, weight: 600, fill: p.footerMuted, mono: true, spacing: 1.4 }),
+    text(44, 108, PROFILE.footer.title, { size: 52, weight: 800, fill: p.footerInk, spacing: -1.6 }),
+    text(44, 145, PROFILE.footer.subtitle, { size: 20, weight: 450, fill: p.footerMuted }),
+    `<circle cx="1108" cy="90" r="38" fill="${p.footerDot}"/>`,
+    `<circle cx="1108" cy="90" r="12" fill="${p.footerBg}"/>`,
   ].join('');
 
   return svgDocument(w, h, `${PROFILE.footer.title} ${PROFILE.footer.subtitle}`, body);
@@ -1365,8 +1440,20 @@ function tokenValues(data, updatedPretty) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Build                                                                     */
+/* Avatar + Build                                                            */
 /* -------------------------------------------------------------------------- */
+
+async function loadAvatar() {
+  const avatarPath = path.join(ASSETS_DIR, 'avatar.jpg');
+  try {
+    const bytes = await readFile(avatarPath);
+    if (!bytes.length) return null;
+    return `data:image/jpeg;base64,${bytes.toString('base64')}`;
+  } catch {
+    console.warn('[avatar] profile/assets/avatar.jpg not found; using monogram fallback');
+    return null;
+  }
+}
 
 async function build() {
   await mkdir(CARDS_DIR, { recursive: true });
@@ -1381,6 +1468,7 @@ async function build() {
   }).format(now);
 
   const data = await collectData();
+  const avatar = await loadAvatar();
   const repos = data.latestRepos.map((repo) => ({
     ...repo,
     slug: repoSlug(repo.name),
@@ -1390,7 +1478,7 @@ async function build() {
 
   const primarySocials = PROFILE.socials.slice(0, 4);
   const renderers = [
-    ['hero', (p) => renderHero(p)],
+    ['hero', (p) => renderHero(p, avatar)],
     ...PROFILE.projects.map((project) => [
       `project-${project.id}`,
       (p) => renderProject(p, project),
@@ -1423,6 +1511,7 @@ async function build() {
         profile: PROFILE,
         data: mobileData,
         updatedPretty,
+        avatar,
       });
       await writeFile(path.join(CARDS_DIR, filename), svg, 'utf8');
       await writeFile(path.join(CARDS_DIR, mobileFilename), mobileSvg, 'utf8');
