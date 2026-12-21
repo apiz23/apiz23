@@ -257,38 +257,30 @@ function renderProject(p, project) {
 }
 
 function renderStats(p, profile, data, updatedPretty) {
-  const H = 232;
+  const H = 186;
   const handle = githubHandle(profile);
-  const metrics = [
-    { label: 'PUBLIC REPOS', value: formatNumber(data.publicRepos) },
-    { label: 'FOLLOWERS', value: formatNumber(data.followers) },
-    { label: 'TOTAL STARS', value: formatNumber(data.totalStars) },
-    { label: 'CONTRIBUTIONS', value: formatNumber(data.contributions) },
-  ];
-  const cells = metrics.map((metric, index) => {
-    const col = index % 2;
-    const row = Math.floor(index / 2);
-    const x = col === 0 ? PAD : 192;
-    return [
-      text(x, row === 0 ? 100 : 170, metric.value, { size: 27, weight: 800, fill: p.accentText, spacing: -0.5 }),
-      text(x, row === 0 ? 116 : 186, metric.label, { size: 9, weight: 500, fill: p.muted, mono: true, spacing: 0.9 }),
-    ].join('');
-  }).join('');
-
   const body = [
     cardShell(W, H, p, { rx: 18 }),
-    text(PAD, 46, 'GitHub Stats', { size: 19, weight: 700, fill: p.text }),
-    text(RIGHT, 46, handle, { size: 10, fill: p.muted, mono: true, anchor: 'end', spacing: 0.5 }),
-    `<line x1="${PAD}" y1="62" x2="${RIGHT}" y2="62" stroke="${p.border}" stroke-width="1"/>`,
-    `<line x1="180" y1="76" x2="180" y2="188" stroke="${p.border}" stroke-width="1"/>`,
-    `<line x1="${PAD}" y1="132" x2="${RIGHT}" y2="132" stroke="${p.border}" stroke-width="1"/>`,
-    cells,
-    `<line x1="${PAD}" y1="198" x2="${RIGHT}" y2="198" stroke="${p.border}" stroke-width="1"/>`,
-    text(PAD, 214, 'SYNCED FROM GITHUB', { size: 9, weight: 500, fill: p.muted, mono: true, spacing: 0.9 }),
-    text(RIGHT, 214, updatedPretty, { size: 9, fill: p.muted, mono: true, anchor: 'end', spacing: 0.4 }),
+    text(PAD, 44, 'GitHub Stats', { size: 19, weight: 700, fill: p.text }),
+    text(RIGHT, 44, handle, { size: 10, fill: p.muted, mono: true, anchor: 'end', spacing: 0.5 }),
+    `<line x1="${PAD}" y1="60" x2="${RIGHT}" y2="60" stroke="${p.border}" stroke-width="1"/>`,
+    text(PAD, 110, formatNumber(data.contributions), { size: 32, weight: 800, fill: p.accentText, spacing: -0.9 }),
+    text(PAD, 129, 'CONTRIBUTIONS ALL TIME', { size: 9, weight: 500, fill: p.muted, mono: true, spacing: 0.5 }),
+    text(192, 110, formatNumber(data.publicRepos), { size: 32, weight: 800, fill: p.accentText, spacing: -0.9 }),
+    text(192, 129, 'PUBLIC REPOS', { size: 9, weight: 500, fill: p.muted, mono: true, spacing: 0.5 }),
+    `<line x1="180" y1="78" x2="180" y2="136" stroke="${p.border}" stroke-width="1"/>`,
+    `<line x1="${PAD}" y1="144" x2="${RIGHT}" y2="144" stroke="${p.border}" stroke-width="1"/>`,
+    text(PAD, 166, `${formatNumber(data.followers)} FOLLOWERS · ${formatNumber(data.totalStars)} TOTAL STARS`, {
+      size: 9,
+      weight: 500,
+      fill: p.muted,
+      mono: true,
+      spacing: 0.3,
+    }),
+    text(RIGHT, 166, updatedPretty, { size: 9.3, fill: p.muted, mono: true, anchor: 'end', spacing: 0.3 }),
   ].join('');
 
-  const summary = `GitHub stats for ${handle}: ${metrics[0].value} public repos, ${metrics[1].value} followers, ${metrics[2].value} total stars, ${metrics[3].value} contributions`;
+  const summary = `GitHub stats for ${handle}: ${formatNumber(data.contributions)} contributions all time, ${formatNumber(data.publicRepos)} public repos, ${formatNumber(data.followers)} followers, ${formatNumber(data.totalStars)} total stars`;
   return svgDocument(W, H, summary, body);
 }
 
@@ -550,8 +542,9 @@ function renderSocial(p, social) {
 }
 
 function renderFooter(p, profile) {
-  const H = 140;
+  const H = 190;
   const f = profile.footer || {};
+  const email = (profile.socials || []).find((item) => item && item.id === 'email')?.sub || 'piz230601@gmail.com';
   const titleLines = wrapText(f.title || '', 23, 252, 2, { spacing: -0.5 }).filter(Boolean);
   const subtitleLines = wrapText(f.subtitle || '', 12.2, 248, 2).filter(Boolean);
   const titleLast = 60 + Math.max(0, titleLines.length - 1) * 25;
@@ -564,11 +557,13 @@ function renderFooter(p, profile) {
     text(37, 32, eyebrow, { size: 9.5, weight: 600, fill: p.footerMuted, mono: true, spacing: 1.2 }),
     ...titleLines.map((line, index) => text(24, 62 + index * 26, line, { size: 24, weight: 800, fill: p.footerInk, spacing: -0.7 })),
     ...subtitleLines.map((line, index) => text(24, subBase + index * 16, line, { size: 12.2, weight: 450, fill: p.footerMuted })),
-    `<circle cx="306" cy="56" r="19" fill="${p.footerDot}"/>`,
-    `<circle cx="306" cy="56" r="6" fill="${p.footerBg}"/>`,
+    `<rect x="24" y="142" width="250" height="32" rx="16" fill="${p.footerDot}"/>`,
+    text(38, 162.5, email, { size: 11.8, weight: 600, fill: p.footerBg, mono: true, spacing: 0.2 }),
+    `<path d="M246 164L256 154M246 154h10v10" stroke="${p.footerBg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
   ].join('');
 
-  return svgDocument(W, H, [f.title, f.subtitle].filter(Boolean).join(' ') || f.eyebrow || 'Footer', body);
+  const title = [f.title, f.subtitle].filter(Boolean).join(' ') || f.eyebrow || 'Footer';
+  return svgDocument(W, H, `${title} — email ${email}`, body);
 }
 
 /* -------------------------------------------------------------------------- */

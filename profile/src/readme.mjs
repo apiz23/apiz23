@@ -934,6 +934,46 @@ async function collectData() {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Shared summaries (used by SVG titles and dynamic image alt text)           */
+/* -------------------------------------------------------------------------- */
+
+function languageBreakdown(data) {
+  const top = data.languages.slice(0, 4);
+  const topSum = top.reduce((sum, entry) => sum + entry.size, 0);
+  const otherSize = Math.max(0, data.totalLanguageBytes - topSum);
+  const segments = [...top];
+  if (otherSize > 0) segments.push({ name: 'Other', size: otherSize });
+  const total = segments.reduce((sum, entry) => sum + entry.size, 0) || 1;
+  return { segments, total };
+}
+
+function summarizeLanguages(data) {
+  const { segments, total } = languageBreakdown(data);
+  return `Top languages by code size: ${segments
+    .map((segment) => `${segment.name} ${((segment.size / total) * 100).toFixed(1)}%`)
+    .join(', ')}`;
+}
+
+function summarizeStats(data) {
+  return `GitHub stats for ${USERNAME}: ${formatNumber(data.contributions)} contributions all time, ${formatNumber(data.publicRepos)} public repos, ${formatNumber(data.followers)} followers, ${formatNumber(data.totalStars)} total stars`;
+}
+
+function summarizeStatus(data, updatedPretty) {
+  return `${PROFILE.statusTitle} — ${formatNumber(data.activeDays)} active days and a ${data.longestStreak}-day best streak in the past 12 months, last updated ${updatedPretty}`;
+}
+
+function summarizeHistory(data) {
+  const entries = data.history.map((entry) => `${entry.year}: ${formatNumber(entry.total)}`).join(', ');
+  const total = data.history.reduce((sum, entry) => sum + entry.total, 0);
+  return `Contributions per year: ${entries}; ${formatNumber(total)} all time`;
+}
+
+function summarizeOss(data) {
+  const pr = data.pullRequests;
+  return `Open source: ${formatNumber(pr.merged)} of ${formatNumber(pr.total)} public pull requests merged across ${pr.repos} repos${pr.externalTotal ? `, ${pr.externalMerged} of ${pr.externalTotal} external pull requests merged` : ''}`;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Card renderers                                                            */
 /* -------------------------------------------------------------------------- */
 
@@ -978,38 +1018,38 @@ function renderStats(p, data, updatedPretty) {
   const w = 600;
   const h = 250;
 
-  const metrics = [
+  const primary = [
+    { label: 'CONTRIBUTIONS ALL TIME', value: formatNumber(data.contributions) },
     { label: 'PUBLIC REPOS', value: formatNumber(data.publicRepos) },
-    { label: 'FOLLOWERS', value: formatNumber(data.followers) },
-    { label: 'TOTAL STARS', value: formatNumber(data.totalStars) },
-    { label: 'CONTRIBUTIONS', value: formatNumber(data.contributions) },
   ];
 
   const parts = [
     cardShell(w, h, p),
-    `<rect x="36" y="33" width="8" height="8" rx="2" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
-    text(53, 54, 'GitHub Stats', { size: 27, weight: 700, fill: p.text, spacing: -0.4 }),
-    text(564, 54, `@${USERNAME}`, { size: 14.5, fill: p.muted, mono: true, anchor: 'end' }),
+    `<rect x="36" y="35" width="8" height="8" rx="2" fill="${p.accentBright}" stroke="${p.accent}" stroke-width="1"/>`,
+    text(53, 56, 'GitHub Stats', { size: 27, weight: 700, fill: p.text, spacing: -0.4 }),
+    text(564, 56, `@${USERNAME}`, { size: 14.5, fill: p.muted, mono: true, anchor: 'end' }),
+    `<line x1="300" y1="100" x2="300" y2="166" stroke="${p.border}" stroke-width="1"/>`,
   ];
 
-  metrics.forEach((metric, index) => {
-    const x = 36 + index * 132;
-    parts.push(text(x, 137, metric.value, { size: 44, weight: 800, fill: p.accentText, spacing: -1 }));
-    parts.push(text(x, 163, metric.label, { size: 14.3, weight: 500, fill: p.muted, mono: true, spacing: 0.55 }));
+  primary.forEach((metric, index) => {
+    const x = index === 0 ? 36 : 332;
+    parts.push(text(x, 141, metric.value, { size: 48, weight: 800, fill: p.accentText, spacing: -1.3 }));
+    parts.push(text(x, 167, metric.label, { size: 14.3, weight: 500, fill: p.muted, mono: true, spacing: 0.55 }));
   });
 
   parts.push(
     `<line x1="36" y1="190" x2="564" y2="190" stroke="${p.border}" stroke-width="1"/>`,
-    text(36, 218, 'SYNCED FROM GITHUB', { size: 15, fill: p.muted, mono: true, spacing: 0.7 }),
-    text(564, 218, updatedPretty, { size: 15, fill: p.muted, mono: true, anchor: 'end', spacing: 0.3 }),
+    text(36, 220, `${formatNumber(data.followers)} FOLLOWERS · ${formatNumber(data.totalStars)} TOTAL STARS`, {
+      size: 14.3,
+      weight: 500,
+      fill: p.muted,
+      mono: true,
+      spacing: 0.4,
+    }),
+    text(564, 220, updatedPretty, { size: 15, fill: p.muted, mono: true, anchor: 'end', spacing: 0.3 }),
   );
 
-  return svgDocument(
-    w,
-    h,
-    `GitHub stats for ${USERNAME}: ${formatNumber(data.publicRepos)} public repos, ${formatNumber(data.followers)} followers, ${formatNumber(data.totalStars)} stars, ${formatNumber(data.contributions)} contributions`,
-    parts.join(''),
-  );
+  return svgDocument(w, h, summarizeStats(data), parts.join(''));
 }
 
 function renderStatus(p, data, updatedPretty) {
@@ -1053,12 +1093,7 @@ function renderLanguages(p, data) {
   const w = 1200;
   const h = 180;
 
-  const top = data.languages.slice(0, 4);
-  const topSum = top.reduce((sum, entry) => sum + entry.size, 0);
-  const otherSize = Math.max(0, data.totalLanguageBytes - topSum);
-  const segments = [...top];
-  if (otherSize > 0) segments.push({ name: 'Other', size: otherSize });
-  const total = segments.reduce((sum, entry) => sum + entry.size, 0) || 1;
+  const { segments, total } = languageBreakdown(data);
 
   const barX = 36;
   const barY = 84;
@@ -1104,9 +1139,7 @@ function renderLanguages(p, data) {
     legendX += item.width + legendGap;
   }
 
-  const summary = segments
-    .map((segment) => `${segment.name} ${((segment.size / total) * 100).toFixed(1)}%`)
-    .join(', ');
+  const summary = summarizeLanguages(data);
 
   const body = [
     cardShell(w, h, p),
@@ -1125,7 +1158,7 @@ function renderLanguages(p, data) {
     legend,
   ].join('');
 
-  return svgDocument(w, h, `Top languages by code size: ${summary}`, body);
+  return svgDocument(w, h, summary, body);
 }
 
 function renderHistory(p, data) {
@@ -1384,6 +1417,7 @@ function renderSocial(p, social) {
 function renderFooter(p) {
   const w = 1200;
   const h = 180;
+  const email = PROFILE.socials.find((item) => item.id === 'email')?.sub || 'piz230601@gmail.com';
 
   const body = [
     cardShell(w, h, p, 22, p.footerStroke, p.footerBg),
@@ -1391,11 +1425,12 @@ function renderFooter(p) {
     text(61, 55, PROFILE.footer.eyebrow, { size: 14.5, weight: 600, fill: p.footerMuted, mono: true, spacing: 1.4 }),
     text(44, 108, PROFILE.footer.title, { size: 52, weight: 800, fill: p.footerInk, spacing: -1.6 }),
     text(44, 145, PROFILE.footer.subtitle, { size: 20, weight: 450, fill: p.footerMuted }),
-    `<circle cx="1108" cy="90" r="38" fill="${p.footerDot}"/>`,
-    `<circle cx="1108" cy="90" r="12" fill="${p.footerBg}"/>`,
+    `<rect x="892" y="66" width="268" height="48" rx="24" fill="${p.footerDot}"/>`,
+    text(914, 96, email, { size: 15.5, weight: 600, fill: p.footerBg, mono: true, spacing: 0.2 }),
+    `<path d="M1128 96L1144 80M1130 80h14v14" stroke="${p.footerBg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
   ].join('');
 
-  return svgDocument(w, h, `${PROFILE.footer.title} ${PROFILE.footer.subtitle}`, body);
+  return svgDocument(w, h, `${PROFILE.footer.title} ${PROFILE.footer.subtitle} — email ${email}`, body);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1408,16 +1443,23 @@ function buildShippedTiles(repos) {
       const slug = repo.slug || repoSlug(repo.name);
       const blurb = repo.blurb || REPO_BLURBS[repo.name] || truncateText(repo.description || 'GitHub repository', 14, 90);
       const alt = `${repo.name} — ${blurb}`;
-      return `<a href="${esc(repo.url)}"><picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" width="100%" srcset="${ASSET_BASE}/repo-${slug}-m-dark.svg"><source media="(max-width: 640px)" width="100%" srcset="${ASSET_BASE}/repo-${slug}-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="${ASSET_BASE}/repo-${slug}-dark.svg"><img src="${ASSET_BASE}/repo-${slug}-light.svg" alt="${esc(alt)}" width="33.33%"></picture></a>`;
+      return `<a href="${esc(repo.url)}"><picture><source media="(prefers-color-scheme: dark) and (max-width: 900px)" width="480" srcset="${ASSET_BASE}/repo-${slug}-m-dark.svg"><source media="(max-width: 900px)" width="480" srcset="${ASSET_BASE}/repo-${slug}-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="${ASSET_BASE}/repo-${slug}-dark.svg"><img src="${ASSET_BASE}/repo-${slug}-light.svg" alt="${esc(alt)}" width="33.33%"></picture></a>`;
     })
     .join('');
 }
 
 function tokenValues(data, updatedPretty) {
   const social = Object.fromEntries(PROFILE.socials.map((item) => [item.id, item.href]));
+  const email = PROFILE.socials.find((item) => item.id === 'email')?.sub || 'piz230601@gmail.com';
   const tokens = {
     ASSET_BASE,
     UPDATED_AT: updatedPretty,
+    ALT_STATS: summarizeStats(data),
+    ALT_STATUS: summarizeStatus(data, updatedPretty),
+    ALT_LANGUAGES: summarizeLanguages(data),
+    ALT_HISTORY: summarizeHistory(data),
+    ALT_OSS: summarizeOss(data),
+    ALT_FOOTER: `${PROFILE.footer.title} — email ${email} about internships, collaborations, and interesting problems`,
     URL_GITHUB: social.github,
     URL_LINKEDIN: social.linkedin,
     URL_WEBSITE: social.website,
