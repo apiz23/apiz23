@@ -1470,7 +1470,6 @@ function tokenValues(data, updatedPretty) {
     URL_DEVTRACK: social.devtrack,
     URL_GITHUB_OVERVIEW: `https://github.com/${USERNAME}?tab=overview`,
     URL_PULLS: `https://github.com/pulls?q=is%3Apr+author%3A${USERNAME}+is%3Apublic`,
-    SHIPPED_TILES: buildShippedTiles(data.latestRepos),
   };
 
   for (const project of PROFILE.projects) {
@@ -1518,7 +1517,7 @@ async function build() {
   }));
   const mobileData = { ...data, latestRepos: repos };
 
-  const primarySocials = PROFILE.socials.slice(0, 4);
+  const primarySocials = PROFILE.socials.slice(0, 4).filter((social) => social.id !== 'github');
   const renderers = [
     ['hero', (p) => renderHero(p, avatar)],
     ...PROFILE.projects.map((project) => [
@@ -1532,7 +1531,6 @@ async function build() {
     ['oss', (p) => renderOss(p, data)],
     ['experience', (p) => renderCareer(p, PROFILE.experience)],
     ['education', (p) => renderCareer(p, PROFILE.education)],
-    ...repos.map((repo) => [`repo-${repo.slug}`, (p) => renderRepoCard(p, repo)]),
     ['tech-stack', (p) => renderTechStack(p)],
     ...primarySocials.map((social) => [
       `social-${social.id}`,
@@ -1573,10 +1571,9 @@ async function build() {
 
   const template = await readFile(TEMPLATE_PATH, 'utf8');
   const tokens = tokenValues(data, updatedPretty);
-  const rawTokens = new Set(['SHIPPED_TILES']);
   let readme = template;
   for (const [key, value] of Object.entries(tokens)) {
-    readme = readme.replaceAll(`{{${key}}}`, rawTokens.has(key) ? value : esc(value));
+    readme = readme.replaceAll(`{{${key}}}`, esc(value));
   }
 
   const unresolved = readme.match(/\{\{[A-Z0-9_]+\}\}/g);
