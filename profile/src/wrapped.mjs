@@ -46,6 +46,7 @@ function bars(from, to, x, baseY, width, maxH) {
   const max = Math.max(...DAYS);
   return DAYS.slice(from, to)
     .map((count, i) => {
+      if (count === 0) return ''; // The baseline shows quiet days.
       const h = Math.max(1.5, (count / max) * maxH).toFixed(1);
       return `M${(x + (from + i) * step).toFixed(2)} ${baseY}v-${h}h${(step * 0.76).toFixed(2)}v${h}z`;
     })
@@ -54,7 +55,8 @@ function bars(from, to, x, baseY, width, maxH) {
 
 function skyline(x, baseY, width, maxH, ink) {
   return [
-    `<path d="${bars(0, DAYS.length, x, baseY, width, maxH)}" fill="${ink}"/>`,
+    `<rect x="${x}" y="${baseY}" width="${width}" height="1.5" fill="${ink}"/>`,
+    `<path d="${bars(0, STREAK.start, x, baseY, width, maxH)}${bars(STREAK.end, DAYS.length, x, baseY, width, maxH)}" fill="${ink}"/>`,
     `<path d="${bars(STREAK.start, STREAK.end, x, baseY, width, maxH)}" fill="${STREAK_RED}"/>`,
   ].join('');
 }
@@ -73,7 +75,7 @@ function svg(w, h, p, body) {
 }
 
 export function renderWrapped(p) {
-  const columns = [500, 690, 885];
+  const columns = [480, 670, 865];
   return svg(1200, 340, p, (ink) => [
     text(36, 54, 'My 2026 in code', 24, 700, ink, -0.3),
     text(31, 150, TOTAL, 104, 800, ink, -5),
@@ -87,7 +89,7 @@ export function renderWrapped(p) {
 }
 
 export function renderWrappedMobile(p) {
-  return svg(360, 400, p, (ink) => [
+  return svg(360, 412, p, (ink) => [
     text(24, 42, 'My 2026 in code', 16, 700, ink),
     text(21, 108, TOTAL, 70, 800, ink, -3.5),
     text(24, 136, 'contributions', 16, 600, ink),
