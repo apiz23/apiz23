@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 import { LOGOS } from './logos.mjs';
 import { renderMobileCard } from './mobile.mjs';
+import { WRAPPED_ALT, renderWrapped } from './wrapped.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -168,7 +169,7 @@ const PROFILE = {
   },
   footer: {
     title: 'Email me about QA or full-stack work.',
-    subtitle: 'Open to internships and collaborations.',
+    subtitle: 'Open to new opportunities.',
   },
 };
 
@@ -1385,6 +1386,8 @@ function tokenValues(data, updatedPretty) {
   const tokens = {
     ASSET_BASE,
     UPDATED_AT: updatedPretty,
+    ALT_WRAPPED: WRAPPED_ALT,
+    URL_WRAPPED: 'https://hafizuddin-portfolio.vercel.app/wrapped',
     ALT_STATS: summarizeStats(data),
     ALT_STATUS: summarizeStatus(data, updatedPretty),
     ALT_LANGUAGES: summarizeLanguages(data),
@@ -1464,6 +1467,7 @@ async function build() {
       `project-${project.id}`,
       (p) => renderProject(p, project, shots[project.id]),
     ]),
+    ['wrapped', renderWrapped],
     ['stats', (p) => renderStats(p, data)],
     ['status', (p) => renderStatus(p, data, updatedPretty)],
     ['languages', (p) => renderLanguages(p, data)],
@@ -1503,7 +1507,7 @@ async function build() {
 
   // Remove stale generated cards when lists or layouts change.
   const existing = await readdir(CARDS_DIR);
-  const generatedCard = /^(hero|stats|status|languages|history|oss|now|experience|education|tech-stack|footer|social-.*|project-.*|repo-.*|section-.*|cta-.*)-(m-)?(light|dark)\.svg$/;
+  const generatedCard = /^(hero|wrapped|stats|status|languages|history|oss|now|experience|education|tech-stack|footer|social-.*|project-.*|repo-.*|section-.*|cta-.*)-(m-)?(light|dark)\.svg$/;
   for (const filename of existing) {
     if (generatedCard.test(filename) && !written.has(filename)) {
       await unlink(path.join(CARDS_DIR, filename));

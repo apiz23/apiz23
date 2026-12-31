@@ -7,6 +7,7 @@
  * the desktop Bento cards.
  */
 
+import { renderWrappedMobile } from './wrapped.mjs';
 import { LOGOS } from './logos.mjs';
 
 const W = 360;
@@ -549,6 +550,7 @@ export function renderMobileCard(name, { palette, profile, data = {}, updatedPre
 
   switch (name) {
     case 'hero': return renderHero(p, profile, avatar);
+    case 'wrapped': return renderWrappedMobile(p);
     case 'stats': return renderStats(p, profile, data);
     case 'status': return renderStatus(p, data, updated);
     case 'languages': return renderLanguages(p, data);
